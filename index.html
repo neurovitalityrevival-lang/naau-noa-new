@@ -118,6 +118,17 @@ nav a:hover{color:var(--white);}
 .yt-list{display:flex;flex-direction:column;gap:20px;max-width:720px;margin:0 auto 56px;}
 .yt-wrap{position:relative;padding-top:56.25%;background:var(--mid);border-radius:3px;overflow:hidden;}
 .yt-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;}
+.voice-video-list{display:flex;flex-direction:column;gap:28px;max-width:720px;margin:48px auto 56px;}
+.voice-video{position:relative;width:100%;aspect-ratio:16/9;background:var(--mid);border-radius:3px;overflow:hidden;}
+.voice-video iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+.voice-video-poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:var(--mid);cursor:pointer;display:block;}
+.voice-video-poster img{width:100%;height:100%;object-fit:cover;display:block;}
+.voice-video-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(8,10,8,.5),rgba(8,10,8,.08) 42%,rgba(8,10,8,.22));}
+.voice-video-poster:hover .voice-video-play,.voice-video-poster:focus-visible .voice-video-play{background:rgba(8,10,8,.35);}
+.voice-video-poster:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.voice-video-play span{width:72px;height:72px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(184,151,106,.45);}
+.voice-video-play span::before{content:'';display:block;margin-left:4px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--black);}
+.voice-video-caption{margin-top:10px;text-align:center;font-size:.72rem;letter-spacing:.12em;color:var(--gold);}
 .review-list{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto;}
 .review{background:var(--mid);padding:28px 28px;border-left:2px solid var(--gold);}
 .review-stars{color:var(--gold);font-size:.82rem;letter-spacing:2px;margin-bottom:12px;}
@@ -369,6 +380,54 @@ footer{background:var(--black);border-top:1px solid rgba(184,151,106,.15);paddin
     <p class="sec-en sec-en-light fade-up">Voice</p>
     <div class="sec-sub fade-up d1" style="color:var(--gold);">「変わらない」と思っていた方たちが、実際に変わった証拠</div>
 
+    <div class="voice-video-list">
+      <div class="fade-up">
+        <div class="voice-video" data-video-id="WGEduZhGThE" data-video-title="パニック障害専門潜在意識コーチング3ヶ月受講後のインタビュー">
+          <button type="button" class="voice-video-poster" aria-label="3ヶ月受講後のインタビューをこのページで再生">
+            <img src="images/voice-interview-4.jpg" alt="" width="1280" height="720">
+            <span class="voice-video-play" aria-hidden="true"><span></span></span>
+          </button>
+        </div>
+        <p class="voice-video-caption">3ヶ月受講後のインタビュー</p>
+      </div>
+      <div class="fade-up d1">
+        <div class="voice-video" data-video-id="sLHvBbSwE6U" data-video-title="メンタル専門潜在意識コーチング受講後のインタビュー">
+          <button type="button" class="voice-video-poster" aria-label="メンタル専門潜在意識コーチング受講後のインタビューをこのページで再生">
+            <img src="images/voice-interview-5.jpg" alt="" width="1280" height="720">
+            <span class="voice-video-play" aria-hidden="true"><span></span></span>
+          </button>
+        </div>
+        <p class="voice-video-caption">メンタル専門潜在意識コーチング受講後</p>
+      </div>
+      <div class="fade-up d2">
+        <div class="voice-video" data-video-id="LEgyxpiVSeI" data-video-title="20年抱えたパニックもたった3ヶ月で改善コーチング受講後のインタビュー">
+          <button type="button" class="voice-video-poster" aria-label="20年抱えたパニックも3ヶ月で改善したインタビューをこのページで再生">
+            <img src="images/voice-interview-3.jpg" alt="" width="1280" height="720">
+            <span class="voice-video-play" aria-hidden="true"><span></span></span>
+          </button>
+        </div>
+        <p class="voice-video-caption">20年抱えたパニックも3ヶ月で改善</p>
+      </div>
+      <div class="fade-up">
+        <div class="voice-video" data-video-id="3429RUuhQqc" data-video-title="メンタルマスタープログラム受講完了後のインタビュー">
+          <button type="button" class="voice-video-poster" aria-label="メンタルマスタープログラム受講完了後のインタビューをこのページで再生">
+            <img src="images/voice-interview-2.jpg" alt="" width="1280" height="720">
+            <span class="voice-video-play" aria-hidden="true"><span></span></span>
+          </button>
+        </div>
+        <p class="voice-video-caption">メンタルマスタープログラム受講完了後</p>
+      </div>
+      <div class="fade-up d1">
+        <div class="voice-video" data-video-id="eOwlU3Y46lo" data-video-title="パニック障害改善コーチング3ヶ月受講後のインタビュー">
+          <button type="button" class="voice-video-poster" aria-label="受講後インタビューをこのページで再生">
+            <img src="images/voice-interview.jpg" alt="" width="1280" height="720">
+            <span class="voice-video-play" aria-hidden="true"><span></span></span>
+          </button>
+        </div>
+        <p class="voice-video-caption">受講後インタビュー</p>
+      </div>
+    </div>
+
     <div class="dm-grid fade-up d2">
       <img src="images/voice-dm1.jpg" alt="お客様の声" loading="lazy">
       <img src="images/voice-dm2.jpg" alt="お客様の声" loading="lazy">
@@ -578,6 +637,22 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }});
 }, {threshold:0.08, rootMargin:'0px 0px -30px 0px'});
 document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+document.querySelectorAll('#voice .voice-video').forEach(function (box) {
+  var poster = box.querySelector('.voice-video-poster');
+  var videoId = box.getAttribute('data-video-id');
+  if (!poster || !videoId) return;
+  poster.addEventListener('click', function () {
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3';
+    iframe.title = box.getAttribute('data-video-title') || 'お客様の声';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    poster.remove();
+    box.appendChild(iframe);
+  });
+});
 
 // Sticky hide on top
 window.addEventListener('scroll', () => {
