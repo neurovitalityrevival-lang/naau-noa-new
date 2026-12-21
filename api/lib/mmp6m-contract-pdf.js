@@ -7,7 +7,6 @@ const ASSET_DIR = path.join(__dirname, '..', 'assets');
 const FONT_REGULAR = path.join(FONT_DIR, 'NotoSerifJP-Regular.otf');
 const FONT_BOLD = path.join(FONT_DIR, 'NotoSerifJP-Bold.otf');
 const WORDMARK = path.join(ASSET_DIR, 'naau-noa-wordmark.png');
-const PORTRAIT = path.join(ASSET_DIR, 'provider-portrait.jpg');
 
 const PROGRAM = 'MENTAL MASTER PROGRAM（6ヶ月）';
 const TITLE = 'コーチングプログラム利用規約（6ヶ月）';
@@ -290,26 +289,21 @@ function buildMmp6mContractPdf(options = {}) {
       paragraph(`署名時IPアドレス：${options.clientIp || '—'}`);
     }
 
-    ensure(210);
+    ensure(150);
     const blockTop = doc.y;
-    doc.roundedRect(48, blockTop, contentWidth, 188, 6).lineWidth(0.8).strokeColor('#e0d8cc').stroke();
-    if (fs.existsSync(PORTRAIT)) {
-      doc.image(PORTRAIT, 60, blockTop + 16, { width: 72, height: 90 });
-    }
-    const textX = 146;
-    doc.fillColor('#1a3a3a').font(bold).fontSize(11).text('【提供者】', textX, blockTop + 16, { width: contentWidth - 110 });
+    doc.roundedRect(48, blockTop, contentWidth, 132, 6).lineWidth(0.8).strokeColor('#e0d8cc').stroke();
+    doc.fillColor('#1a3a3a').font(bold).fontSize(11).text('【提供者】', 60, blockTop + 16, { width: contentWidth - 24 });
     doc.font(regular).fontSize(10).fillColor('#333333');
     const providerLines = [
       '屋号：Na\'au Noa',
       '代表者：小松 大将',
-      '所在地：神奈川県茅ヶ崎市中海岸1-1-46',
       'TEL：070-9197-4336',
       '形式：Zoom（オンライン）',
     ];
     providerLines.forEach((line, index) => {
-      doc.text(line, textX, blockTop + 38 + index * 18, { width: contentWidth - 120 });
+      doc.text(line, 60, blockTop + 38 + index * 18, { width: contentWidth - 24 });
     });
-    doc.y = blockTop + 200;
+    doc.y = blockTop + 144;
 
     ensure(230);
     const clientTop = doc.y;

@@ -179,7 +179,6 @@ module.exports = async (req, res) => {
             </div>
             <div style="padding-top:20px;border-top:1px solid #e0d8cc;color:#888;font-size:0.82rem;line-height:1.8;">
               Na'au Noa　代表 小松 大将<br>
-              神奈川県茅ヶ崎市中海岸1-1-46<br>
               TEL: 070-9197-4336
             </div>
           </div>
