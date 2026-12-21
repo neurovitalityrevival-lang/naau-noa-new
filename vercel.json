@@ -1,4 +1,10 @@
 {
+  "functions": {
+    "api/sign-contract-coaching.js": {
+      "includeFiles": "api/fonts/**,api/assets/**,api/lib/**",
+      "maxDuration": 30
+    }
+  },
   "rewrites": [
     { "source": "/present", "destination": "/present.html" },
     { "source": "/(.*)", "destination": "/$1" }
