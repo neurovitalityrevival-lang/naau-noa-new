@@ -20,7 +20,10 @@ module.exports = async (req, res) => {
   });
 
   const gmailUser = process.env.GMAIL_USER || 'neuro.vitality.revival@gmail.com';
-  const gmailPass = process.env.GMAIL_APP_PASSWORD || 'hpjhneugdbybxplq';
+  const gmailPass = process.env.GMAIL_APP_PASSWORD || process.env.GMAIL_PASS;
+  if (!gmailPass) {
+    return res.status(503).json({ error: 'メール送信の設定が完了していません' });
+  }
   const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: { user: gmailUser, pass: gmailPass },

@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>利用規約への同意・電子署名 | Na'au Noa MENTAL MASTER PROGRAM（6ヶ月）</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
 <style>
@@ -226,6 +228,7 @@ input:not([type="checkbox"]):focus, textarea:focus { outline: none; border-color
     </div>
   </div>
   <p class="scroll-hint">↑ スクロールして全文をお読みください</p>
+  <p class="scroll-hint"><a href="contracts/MENTAL_MASTER_PROGRAM_6ヶ月_契約書_依頼者控え.pdf" download="MENTAL_MASTER_PROGRAM_6ヶ月_契約書_依頼者控え.pdf" style="color:#b8976a;">署名前の契約書控え（PDF）をダウンロード</a></p>
 
   <!-- 重要事項チェック -->
   <div class="card">
@@ -274,6 +277,7 @@ input:not([type="checkbox"]):focus, textarea:focus { outline: none; border-color
   <!-- 依頼者情報 -->
   <div class="card">
     <h2>📝 依頼者情報の入力</h2>
+    <p style="font-size:0.82rem;color:#7a5c2a;line-height:1.8;margin:-6px 0 16px;">お名前・ご住所・電話番号・メールアドレス・電子署名は、契約書控えの作成と、依頼者および提供者への送付にのみ使います。公開ページやソースコードには保存しません。</p>
     <div class="form-group">
       <label>お名前<span class="req">*必須</span></label>
       <input type="text" id="name" placeholder="山田 花子">
@@ -397,7 +401,11 @@ async function submitContract() {
     });
     const data = await res.json();
     if (res.ok && data.success) {
-      window.location.href = 'contract-signed-mmp.html?name=' + encodeURIComponent(name);
+      if (data.pdfBase64) {
+        sessionStorage.setItem('mmp6mContractPdf', data.pdfBase64);
+        sessionStorage.setItem('mmp6mContractPdfName', data.pdfFilename || 'MENTAL_MASTER_PROGRAM_6ヶ月_契約書控え.pdf');
+      }
+      window.location.href = 'contract-signed-mmp.html';
     } else {
       throw new Error(data.error || '送信に失敗しました');
     }
