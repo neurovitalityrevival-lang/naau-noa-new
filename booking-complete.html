@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ご予約ありがとうございます | Na'au Noa</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -16,12 +15,9 @@ s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2080933312746435');
 fbq('track','PageView');
-// URLパラメータからメニュー情報を取得してScheduleイベント発火
 (function(){
   const p = new URLSearchParams(window.location.search);
   const menu = p.get('menu') || '予約';
-  const name = p.get('name') || '';
-  // メニューに応じた金額を設定
   const valueMap = {
     'オンライン無料個別相談': 0,
     'メンタルシフトセッション': 33000,
@@ -48,36 +44,93 @@ fbq('track','PageView');
 src="https://www.facebook.com/tr?id=2080933312746435&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->
 <style>
+:root{
+  --ivory:#f8f3ea;--paper:#fffaf2;--ink:#2d2a24;--muted:#7b7264;
+  --olive:#53624c;--clay:#b47b4c;--gold:#c39a5b;--line:rgba(83,98,76,.2);--dark:#222b21;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Noto Serif JP', serif; background: #faf8f5; color: #2c2c2c; min-height: 100vh; display: flex; flex-direction: column; }
-header { background: #1a3a3a; padding: 20px 24px; text-align: center; }
-header a { color: #b8976a; text-decoration: none; font-size: 1.4rem; letter-spacing: 0.1em; }
-.complete-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
-.complete-card { background: #fff; border-radius: 16px; padding: 48px 40px; max-width: 560px; width: 100%; text-align: center; box-shadow: 0 4px 30px rgba(0,0,0,0.08); }
-.check-icon { width: 80px; height: 80px; background: #1a3a3a; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; font-size: 2rem; color: #fff; }
-h1 { font-size: 1.5rem; color: #1a3a3a; margin-bottom: 16px; line-height: 1.6; }
-.sub { color: #888; font-size: 0.9rem; margin-bottom: 24px; line-height: 1.8; }
-.booking-summary { background: #f0ebe3; border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; text-align: left; }
-.booking-summary h3 { font-size: 0.82rem; color: #b8976a; letter-spacing: 0.08em; margin-bottom: 10px; }
-.booking-summary table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-.booking-summary td { padding: 6px 0; border-bottom: 1px solid #e0d8cc; }
-.booking-summary td:first-child { color: #888; width: 80px; }
-.booking-summary td:last-child { color: #1a3a3a; font-weight: 600; }
+body {
+  font-family:"Hiragino Sans","Yu Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
+  background: var(--ivory); color: var(--ink); min-height: 100vh;
+  display: flex; flex-direction: column; letter-spacing:.02em;
+}
+header {
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 5vw;background:rgba(248,243,234,.94);
+  border-bottom:1px solid var(--line);
+}
+header a {
+  color: var(--ink); text-decoration: none;
+  font-family:Georgia,serif; letter-spacing: .12em; font-size:15px; font-weight:700;
+}
+.complete-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 20px 72px; }
+.complete-card {
+  background: rgba(255,255,255,.86); border:1px solid var(--line);
+  border-radius: 28px; padding: 48px 36px; max-width: 560px; width: 100%;
+  text-align: center; box-shadow: 0 18px 46px rgba(45,42,36,.08);
+}
+.check-icon {
+  width: 72px; height: 72px; background: var(--olive); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px; font-size: 1.8rem; color: #fff;
+}
+h1 {
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif; font-weight:500;
+  font-size: clamp(26px,5vw,34px); color: var(--ink); margin-bottom: 14px; line-height: 1.6;
+}
+.sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; line-height: 1.9; }
+.booking-summary, .info-box {
+  background: var(--paper); border:1px solid var(--line); border-radius: 18px;
+  padding: 20px 22px; margin-bottom: 16px; text-align: left;
+}
+.booking-summary h3, .info-box h3, .zoom-box h3 {
+  font-family:Georgia,serif; font-size: 11px; color: var(--clay);
+  letter-spacing: .22em; text-transform:uppercase; margin-bottom: 10px; font-weight:700;
+}
+.booking-summary table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.booking-summary td { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.booking-summary td:first-child { color: var(--muted); width: 80px; }
+.booking-summary td:last-child { color: var(--ink); font-weight: 700; }
 .booking-summary tr:last-child td { border-bottom: none; }
-.zoom-box { background: #1a3a3a; border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; text-align: left; }
-.zoom-box h3 { font-size: 0.82rem; color: #b8976a; letter-spacing: 0.08em; margin-bottom: 12px; }
-.zoom-box a { display: block; background: #2d9c5e; color: #fff; text-align: center; padding: 13px 20px; border-radius: 8px; font-size: 1rem; font-weight: 700; text-decoration: none; margin-bottom: 12px; letter-spacing: 0.03em; }
-.zoom-box a:hover { background: #22804d; }
-.zoom-detail { font-size: 0.83rem; color: #c8b89a; line-height: 2; }
-.zoom-detail strong { color: #f0e8d8; }
-.zoom-caution { background: rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 14px; margin-top: 12px; font-size: 0.78rem; color: #c8b89a; line-height: 1.9; }
-.email-note { background: #fff8e8; border-left: 4px solid #b8976a; border-radius: 4px; padding: 14px 18px; margin-bottom: 20px; text-align: left; font-size: 0.84rem; color: #7a5c2a; line-height: 1.9; }
-.email-note a { color: #b8976a; font-weight: 600; text-decoration: none; }
-.info-box { background: #f0ebe3; border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; text-align: left; }
-.info-box h3 { font-size: 0.82rem; color: #b8976a; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 10px; border-bottom: 1px solid #d8cfc5; padding-bottom: 7px; }
-.info-box ul { list-style: none; font-size: 0.86rem; color: #555; line-height: 2; }
-.info-box ul li::before { content: '✓ '; color: #b8976a; }
-.back-btn { display: inline-block; padding: 14px 40px; background: #1a3a3a; color: #fff; text-decoration: none; border-radius: 8px; font-size: 1rem; letter-spacing: 0.05em; margin-top: 8px; }
+.zoom-box {
+  background: linear-gradient(180deg,#394735,#222b21); border-radius: 18px;
+  padding: 22px 22px; margin-bottom: 16px; text-align: left; color:#f6efe3;
+}
+.zoom-box a {
+  display: inline-flex; justify-content:center; align-items:center;
+  width:100%; background: linear-gradient(180deg,#d6ad6d,#b9854e); color: #fff;
+  text-align: center; padding: 14px 20px; border-radius: 999px;
+  font-size: 15px; font-weight: 700; text-decoration: none; margin-bottom: 12px;
+}
+.zoom-detail { font-size: 13px; color: rgba(246,239,227,.82); line-height: 2; }
+.zoom-detail strong { color: #fff; }
+.zoom-caution {
+  background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px 14px;
+  margin-top: 12px; font-size: 12px; color: rgba(246,239,227,.78); line-height: 1.9;
+}
+.email-note {
+  background: #f4ead8; border-left: 3px solid var(--gold); border-radius: 0 14px 14px 0;
+  padding: 14px 18px; margin-bottom: 16px; text-align: left;
+  font-size: 13px; color: #6d5430; line-height: 1.9;
+}
+.email-note a { color: var(--clay); font-weight: 700; text-decoration: none; }
+.info-box ul { list-style: none; font-size: 14px; color: #514b41; line-height: 2; }
+.info-box ul li::before { content: ''; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--clay); margin-right:8px; }
+.survey-btn, .back-btn {
+  display: inline-flex; justify-content:center; align-items:center;
+  text-decoration: none; border-radius: 999px; font-weight: 700;
+}
+.survey-btn {
+  background: linear-gradient(180deg,#d6ad6d,#b9854e); color: #fff;
+  padding: 12px 28px; font-size: 14px; margin-top: 4px;
+}
+.back-btn {
+  padding: 14px 32px; border:1px solid var(--line); color: var(--olive);
+  font-size: 14px; margin-top: 8px; background: transparent;
+}
+@media(max-width:480px){
+  .complete-card{padding:36px 18px;border-radius:22px}
+}
 </style>
 </head>
 <body>
@@ -88,9 +141,8 @@ h1 { font-size: 1.5rem; color: #1a3a3a; margin-bottom: 16px; line-height: 1.6; }
     <h1>ご予約を受け付けました</h1>
     <p class="sub" id="subMsg">ご予約いただきありがとうございます。</p>
 
-    <!-- 予約内容サマリー -->
     <div class="booking-summary" id="bookingSummary" style="display:none;">
-      <h3>▷ ご予約内容</h3>
+      <h3>Reservation</h3>
       <table>
         <tr><td>日時</td><td id="summaryDateTime">-</td></tr>
         <tr><td>メニュー</td><td id="summaryMenu">-</td></tr>
@@ -98,11 +150,10 @@ h1 { font-size: 1.5rem; color: #1a3a3a; margin-bottom: 16px; line-height: 1.6; }
       </table>
     </div>
 
-    <!-- Zoom情報（オンラインメニューのみ） -->
     <div class="zoom-box" id="zoomBox" style="display:none;">
-      <h3>▷ Zoom ミーティング情報</h3>
-      <a href="https://us06web.zoom.us/j/5906154770?pwd=mMgbqphSP1cBUW33dnvKadsBUmHpwz.1" target="_blank">
-        🎥 Zoom ミーティングに参加する
+      <h3>Zoom</h3>
+      <a href="https://us06web.zoom.us/j/5906154770?pwd=mMgbqphSP1cBUW33dnvKadsBUmHpwz.1" target="_blank" rel="noopener">
+        Zoom ミーティングに参加する
       </a>
       <div class="zoom-detail">
         <strong>ミーティング ID：</strong>590 615 4770<br>
@@ -116,22 +167,20 @@ h1 { font-size: 1.5rem; color: #1a3a3a; margin-bottom: 16px; line-height: 1.6; }
       </div>
     </div>
 
-    <!-- メール通知 -->
     <div class="email-note" id="emailNote">
       このページを <strong>スクリーンショット</strong> して保存しておいてください。<br>
       確認メールも送信しましたが、届かない場合は迷惑メールフォルダをご確認ください。<br>
       ご不明な点は下記へご連絡ください：<br>
-      <a href="tel:07091974336">📞 070-9197-4336</a>
+      <a href="tel:07091974336">070-9197-4336</a>
     </div>
 
-    <!-- アンケート -->
     <div class="info-box">
-      <h3>セッション前アンケートのお願い</h3>
+      <h3>Before Session</h3>
       <ul>
         <li>当日をより充実した時間にするため、事前アンケートにご回答ください</li>
       </ul>
       <div style="text-align:center;margin-top:14px;">
-        <a href="https://naau-noa.vercel.app/survey.html" style="display:inline-block;background:#b8976a;color:#fff;padding:10px 28px;border-radius:50px;font-size:0.88rem;text-decoration:none;font-weight:700;">アンケートに回答する →</a>
+        <a class="survey-btn" href="https://naau-noa.vercel.app/survey.html">アンケートに回答する</a>
       </div>
     </div>
 
@@ -149,11 +198,9 @@ h1 { font-size: 1.5rem; color: #1a3a3a; margin-bottom: 16px; line-height: 1.6; }
       const ONLINE_MENUS = ['オンライン', 'メンタルシフトセッション'];
       const menuIsOnline = isOnline || ONLINE_MENUS.some(k => menu.includes(k));
 
-      // サブメッセージ
       document.getElementById('subMsg').textContent =
         name ? `${name} 様、ご予約ありがとうございます。` : 'ご予約いただきありがとうございます。';
 
-      // 日時表示
       if (date && time) {
         const [y, m, d] = date.split('-').map(Number);
         const dow = ['日','月','火','水','木','金','土'][new Date(y,m-1,d).getDay()];
@@ -168,19 +215,17 @@ h1 { font-size: 1.5rem; color: #1a3a3a; margin-bottom: 16px; line-height: 1.6; }
         document.getElementById('bookingSummary').style.display = 'block';
       }
 
-      // Zoom情報表示
       if (menuIsOnline) {
         document.getElementById('zoomBox').style.display = 'block';
       }
 
-      // メール通知メッセージ
       if (!emailSent) {
         document.getElementById('emailNote').innerHTML =
-          '📌 <strong>このページをスクリーンショットして保存</strong>してください。<br>' +
+          '<strong>このページをスクリーンショットして保存</strong>してください。<br>' +
           '確認メールの送信を試みましたが、システムの都合により届かない場合がございます。<br>' +
           'このページに表示されているZoom情報をご利用ください。<br>' +
           'ご不明な点は下記へご連絡ください：<br>' +
-          '<a href="tel:07091974336">📞 070-9197-4336</a>';
+          '<a href="tel:07091974336">070-9197-4336</a>';
       }
     })();
     </script>
