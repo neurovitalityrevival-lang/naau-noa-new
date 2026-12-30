@@ -13,7 +13,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','2080933312746435');
+fbq('init','1293627848777605');
 fbq('track','PageView');
 (function(){
   const p = new URLSearchParams(window.location.search);
@@ -28,20 +28,26 @@ fbq('track','PageView');
     '《2回目以降》オンラインリリースワーク（90分）33,000円': 33000
   };
   const value = valueMap[menu] || 0;
-  fbq('track','CompleteRegistration',{
+  const regId = p.get('reg');
+  const leadId = p.get('lead');
+  const completePayload = {
     content_name: menu,
     value: value,
     currency: 'JPY'
-  });
-  fbq('track','Lead',{
+  };
+  const leadPayload = {
     content_name: menu,
     value: value,
     currency: 'JPY'
-  });
+  };
+  if (regId) fbq('track','CompleteRegistration', completePayload, { eventID: regId });
+  else fbq('track','CompleteRegistration', completePayload);
+  if (leadId) fbq('track','Lead', leadPayload, { eventID: leadId });
+  else fbq('track','Lead', leadPayload);
 })();
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2080933312746435&ev=PageView&noscript=1"/></noscript>
+src="https://www.facebook.com/tr?id=1293627848777605&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->
 <style>
 :root{

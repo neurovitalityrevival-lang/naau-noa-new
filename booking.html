@@ -185,12 +185,12 @@ footer{padding:10px 6vw 36px;text-align:center;color:var(--muted);font-size:11px
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window,document,"script",
   "https://connect.facebook.net/en_US/fbevents.js");
-  fbq("init","2080933312746435");
+  fbq("init","1293627848777605");
   fbq("track","PageView");
   fbq("track","ViewContent",{content_name:"予約ページ",content_category:"Booking"});
   </script>
   <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=2080933312746435&ev=PageView&noscript=1"/></noscript>
+  src="https://www.facebook.com/tr?id=1293627848777605&ev=PageView&noscript=1"/></noscript>
   <!-- End Meta Pixel -->
 </head>
 <body>
@@ -558,6 +558,8 @@ async function submitBooking() {
         online: isOnline ? '1' : '0',
         emailSent: data.emailSent ? '1' : '0'
       });
+      if (data.metaEvents?.completeRegistrationEventId) params.set('reg', data.metaEvents.completeRegistrationEventId);
+      if (data.metaEvents?.leadEventId) params.set('lead', data.metaEvents.leadEventId);
       window.location.href = 'booking-complete.html?' + params.toString();
     } else {
       throw new Error(data.error || '送信に失敗しました');

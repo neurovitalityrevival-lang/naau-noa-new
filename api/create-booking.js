@@ -57,9 +57,13 @@ const MENU_VALUES = {
 };
 
 async function sendCAPI({ name, email, phone, sourceUrl, menu, clientIp, userAgent, fbc, fbp }) {
-  const PID = '2080933312746435';
-  const AT = 'EAAU7PbtGoZAIBReDwLpfbbo6AvazK5yqebVjLuEZCN2IKvNoh9Y4Gkbb2jrD9v2HWHpgUkKKJhZCvsba65MKnj3wLP1ZAzE5R7GKr8j4lwZBEcPcdC3FVGmLefu3HsjVV66Wf7EZCCRVi5M4SqM0HXlxPnHGz85zmmqpWUVNSBvS95wO3S1dASP3ag2vRPXkEa'; // 有効期限: 2026年7月2日
-  if (!AT) return;
+  const PID = process.env.META_PIXEL_ID || '1293627848777605';
+  const AT = process.env.META_ACCESS_TOKEN;
+  const suffix = `${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
+  const completeRegistrationEventId = `reg_${suffix}`;
+  const leadEventId = `lead_${suffix}`;
+  const eventIds = { completeRegistrationEventId, leadEventId };
+  if (!AT) return eventIds;
   const ud = {};
   if (email) ud.em = [hashData(email)];
   if (phone) ud.ph = [hashData(phone.replace(/\D/g,''))];
@@ -69,13 +73,20 @@ async function sendCAPI({ name, email, phone, sourceUrl, menu, clientIp, userAge
   if (fbc) ud.fbc = fbc;
   if (fbp) ud.fbp = fbp;
   const value = MENU_VALUES[menu] || 0;
-  const pd = JSON.stringify({ data: [{ event_name: 'CompleteRegistration', event_time: Math.floor(Date.now()/1000), event_id: `reg_${Date.now()}`, action_source: 'website', event_source_url: sourceUrl || 'https://naau-noa.vercel.app/booking.html', user_data: ud, custom_data: { content_name: menu || '予約', value, currency: 'JPY' } }] });
-  return new Promise((resolve, reject) => {
-    const req = https.request({ hostname: 'graph.facebook.com', path: `/v19.0/${PID}/events?access_token=${AT}`, method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(pd) } }, (res) => { let d=''; res.on('data', c=>d+=c); res.on('end', ()=>{ resolve(d); }); });
+  const eventTime = Math.floor(Date.now()/1000);
+  const customData = { content_name: menu || '予約', value, currency: 'JPY' };
+  const source = sourceUrl || 'https://naau-noa.vercel.app/booking.html';
+  const pd = JSON.stringify({ data: [
+    { event_name: 'CompleteRegistration', event_time: eventTime, event_id: completeRegistrationEventId, action_source: 'website', event_source_url: source, user_data: ud, custom_data: customData },
+    { event_name: 'Lead', event_time: eventTime, event_id: leadEventId, action_source: 'website', event_source_url: source, user_data: ud, custom_data: customData }
+  ] });
+  await new Promise((resolve, reject) => {
+    const req = https.request({ hostname: 'graph.facebook.com', path: `/v19.0/${PID}/events?access_token=${encodeURIComponent(AT)}`, method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(pd) } }, (res) => { let d=''; res.on('data', c=>d+=c); res.on('end', ()=>{ resolve(d); }); });
     req.on('error', (e) => { console.error('CAPI request error:', e.message); reject(e); });
     req.write(pd);
     req.end();
   });
+  return eventIds;
 }
 
 // ── メール送信 ──
@@ -348,9 +359,10 @@ module.exports = async (req, res) => {
     }
 
     // Meta CAPI
-    try { await sendCAPI({ name, email, phone, sourceUrl, menu, clientIp, userAgent, fbc, fbp }); } catch(e) { console.error('CAPI:', e); }
+    let metaEvents = null;
+    try { metaEvents = await sendCAPI({ name, email, phone, sourceUrl, menu, clientIp, userAgent, fbc, fbp }); } catch(e) { console.error('CAPI:', e); }
 
-    res.status(200).json({ success: true, emailSent });
+    res.status(200).json({ success: true, emailSent, metaEvents });
   } catch(e) {
     console.error(e);
     res.status(500).json({ error: e.message });
