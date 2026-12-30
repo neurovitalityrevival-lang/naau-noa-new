@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>署名完了 | Na'au Noa MENTAL MASTER PROGRAM</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,17 +29,40 @@ h1 { font-size: 1.4rem; color: #1a3a3a; margin-bottom: 14px; line-height: 1.6; }
     <h1 id="title">電子署名が完了しました</h1>
     <p class="sub">MENTAL MASTER PROGRAM（6ヶ月）の利用規約への<br>署名を受け付けました。</p>
     <div class="note">
-      署名完了の確認メールをお送りしました。<br>
-      届かない場合は迷惑メールフォルダをご確認ください。<br>
+      お名前・ご住所・電子署名入りの契約書控えPDFを、この画面と確認メールの両方でお渡しします。<br>
+      控えは公開ページには保存していません。届かない場合は迷惑メールフォルダをご確認ください。<br>
       ご不明点は下記へご連絡ください。<br>
       📞 <a href="tel:07091974336" style="color:#b8976a;">070-9197-4336</a>
     </div>
+    <button class="back-btn" id="downloadBtn" type="button" style="border:none;cursor:pointer;margin-bottom:16px;display:none;">契約書の控えPDFを保存する</button>
     <a href="index.html" class="back-btn">トップページに戻る</a>
   </div>
 </div>
 <script>
-const name = new URLSearchParams(window.location.search).get('name');
-if (name) document.getElementById('title').textContent = name + ' 様、電子署名が完了しました';
+function savePdf(base64, filename) {
+  const bin = atob(base64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+const pdf = sessionStorage.getItem('mmp6mContractPdf');
+const filename = sessionStorage.getItem('mmp6mContractPdfName') || 'MENTAL_MASTER_PROGRAM_6ヶ月_契約書控え.pdf';
+const button = document.getElementById('downloadBtn');
+if (pdf) {
+  button.style.display = 'inline-block';
+  button.addEventListener('click', () => savePdf(pdf, filename));
+  savePdf(pdf, filename);
+  sessionStorage.removeItem('mmp6mContractPdf');
+  sessionStorage.removeItem('mmp6mContractPdfName');
+}
 </script>
 </body>
 </html>

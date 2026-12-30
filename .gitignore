@@ -1,2 +1,6 @@
 HP.mp4
 .github/
+node_modules/
+.env
+.env.*
+*.signed.pdf
