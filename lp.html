@@ -23,88 +23,102 @@ fbq('track','ViewContent',{content_name:'メンタルフォームプログラム
 <!-- End Meta Pixel -->
 
 <style>
+:root{
+  --ivory:#f8f3ea;--paper:#fffaf2;--ink:#2d2a24;--muted:#7b7264;
+  --olive:#53624c;--clay:#b47b4c;--gold:#c39a5b;--line:rgba(83,98,76,.2);
+  --dark:#222b21;--sage:#e9ede2;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Hiragino Mincho ProN', 'Hiragino Serif', 'Yu Mincho', 'YuMincho', 'Noto Serif CJK JP', 'Noto Serif', 'MS Mincho', 'Noto Sans CJK JP', 'Noto Sans', sans-serif; background: #070d0d; color: #f0e8d8; }
+body { font-family: var(--sans); background: var(--ivory); color: var(--ink); line-height: 2; letter-spacing: .02em; padding-bottom: 92px; }
+a { color: inherit; }
 
 /* ── ヘッダー ── */
-header { background: rgba(7,13,13,0.92); padding: 14px 24px; text-align: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(184,151,106,0.12); }
-header a { color: #b8976a; text-decoration: none; font-size: 1.1rem; letter-spacing: 0.16em; }
+header { background: rgba(248,243,234,.94); padding: 14px 24px; text-align: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+header a { color: var(--ink); text-decoration: none; font-family: Georgia, serif; font-size: 15px; font-weight: 700; letter-spacing: .12em; }
 
 /* ── ヒーロー ── */
 .hero {
   position: relative; min-height: 100vh;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  text-align: center; padding: 60px 24px 80px; overflow: hidden;
+  text-align: center; padding: 88px 24px 80px; overflow: hidden; color: #fff;
 }
-.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
-.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,10,10,0.82) 0%, rgba(5,10,10,0.68) 50%, rgba(5,10,10,0.88) 100%); z-index: 1; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; filter: brightness(.92) saturate(.92); }
+.hero-overlay { position: absolute; inset: 0; background:
+  radial-gradient(circle at 50% 115%, rgba(255,196,120,.42), transparent 46%),
+  linear-gradient(180deg, rgba(51,66,53,.5) 0%, rgba(83,98,76,.32) 46%, rgba(34,43,33,.58) 100%); z-index: 1; }
 .hero > *:not(.hero-video):not(.hero-overlay) { position: relative; z-index: 2; }
 
-.hero-title { color: #fff; font-size: clamp(1.9rem, 6.5vw, 4rem); line-height: 1.65; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 44px; }
+.hero-title { color: #fff; font-family: var(--serif); font-size: clamp(1.9rem, 6.5vw, 3.6rem); line-height: 1.65; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 36px; }
 .hero-title .line { display: block; opacity: 0; transform: translateY(28px); animation: heroLine 0.9s cubic-bezier(0.22,1,0.36,1) forwards; }
 .hero-title .line:nth-child(1) { animation-delay: 0.2s; }
 .hero-title .line:nth-child(2) { animation-delay: 0.5s; }
 .hero-title .line:nth-child(3) { animation-delay: 0.8s; }
-.accent { color: #e8c080; }
+.hero-kicker { font-family: Georgia, serif; font-size: 11px; letter-spacing: .3em; color: #f2d7a7; margin-bottom: 28px; font-weight: 700; }
+.hero-lead { color: rgba(255,255,255,.92); font-size: clamp(0.95rem, 2.5vw, 1.08rem); line-height: 2; margin-bottom: 40px; max-width: 440px; }
+.hero-note { color: rgba(255,255,255,.78); font-size: 0.82rem; margin-top: 14px; letter-spacing: 0.04em; }
+.accent { color: #f2d7a7; }
 @keyframes heroLine { to { opacity: 1; transform: translateY(0); } }
 
 /* ── CTAボタン ── */
 .cta-wrap { text-align: center; padding: 0 16px; width: 100%; }
 .cta-btn {
-  display: block; width: 100%; max-width: 520px; margin: 0 auto;
-  background: linear-gradient(135deg, #c9a870, #e8c080, #b8976a);
-  background-size: 200% 200%; color: #1a2e2e; text-decoration: none;
-  padding: 22px 20px; border-radius: 16px;
-  font-size: clamp(0.92rem, 3vw, 1.15rem); font-weight: 700; letter-spacing: 0.04em;
-  border: none; font-family: 'Hiragino Mincho ProN', 'Hiragino Serif', 'Yu Mincho', 'YuMincho', 'Noto Serif CJK JP', 'Noto Serif', 'MS Mincho', 'Noto Sans CJK JP', 'Noto Sans', sans-serif; cursor: pointer;
-  position: relative; overflow: clip;
-  animation: ctaFloat 2.8s ease-in-out infinite, ctaGlow 2.8s ease-in-out infinite;
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; max-width: 520px; margin: 0 auto;
+  background: linear-gradient(180deg, #d6ad6d, #b9854e);
+  color: #fff; text-decoration: none;
+  padding: 16px 28px; border-radius: 999px;
+  font-size: clamp(0.95rem, 3vw, 1.05rem); font-weight: 700; letter-spacing: 0.04em;
+  border: none; font-family: var(--sans); cursor: pointer;
+  box-shadow: 0 14px 34px rgba(35,30,20,.22);
   line-height: 1.6;
 }
-.cta-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent); animation: ctaShine 2.8s ease-in-out infinite; }
-.cta-btn:hover { animation: none; transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 56px rgba(184,151,106,0.7); }
-@keyframes ctaFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes ctaGlow { 0%,100% { box-shadow: 0 8px 40px rgba(184,151,106,0.5), 0 0 0 3px rgba(184,151,106,0.15); } 50% { box-shadow: 0 16px 56px rgba(184,151,106,0.7), 0 0 0 5px rgba(184,151,106,0.25); } }
-@keyframes ctaShine { 0% { left: -100%; } 40%,100% { left: 160%; } }
+.cta-btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
 
 /* ── スティッキーCTA ── */
-.sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 999; padding: 12px 16px 16px; background: linear-gradient(to top, rgba(5,10,10,0.98), rgba(5,10,10,0.92)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); border-top: 1px solid rgba(184,151,106,0.2); }
+.sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 999; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(34,43,33,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transform: translateY(100%); transition: transform 0.35s ease; }
 .sticky-cta.visible { transform: translateY(0); }
-.sticky-cta-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 480px; margin: 0 auto; padding: 16px 24px; background: linear-gradient(135deg, #b8976a 0%, #e8c080 50%, #b8976a 100%); background-size: 200% 100%; color: #1a2e2e; font-family: 'Hiragino Mincho ProN', 'Hiragino Serif', 'Yu Mincho', 'YuMincho', 'Noto Serif CJK JP', 'Noto Serif', 'MS Mincho', 'Noto Sans CJK JP', 'Noto Sans', sans-serif; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.04em; border: none; border-radius: 50px; cursor: pointer; text-decoration: none; box-shadow: 0 4px 24px rgba(184,151,106,0.4); animation: stickyPulse 2.4s ease-in-out infinite; }
-.sticky-cta-arrow { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; background: rgba(26,46,46,0.2); border-radius: 50%; font-size: 0.85rem; animation: arrowBounce 1.2s ease-in-out infinite; flex-shrink: 0; }
-.sticky-cta-sub { text-align: center; font-size: 0.7rem; color: rgba(184,151,106,0.65); margin-top: 6px; letter-spacing: 0.06em; }
-@keyframes stickyPulse { 0%,100% { box-shadow: 0 4px 24px rgba(184,151,106,0.4), 0 0 0 0 rgba(232,192,128,0.4); } 50% { box-shadow: 0 6px 32px rgba(184,151,106,0.6), 0 0 0 8px rgba(232,192,128,0); } }
-@keyframes arrowBounce { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+.sticky-cta-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 480px; margin: 0 auto; padding: 14px 24px; background: linear-gradient(180deg, #d6ad6d, #b9854e); color: #fff; font-family: var(--sans); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; border: none; border-radius: 999px; cursor: pointer; text-decoration: none; }
+.sticky-cta-arrow { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: rgba(255,255,255,.18); border-radius: 50%; font-size: 0.75rem; flex-shrink: 0; }
+.sticky-cta-sub { text-align: center; font-size: 0.75rem; color: rgba(255,255,255,.7); margin-top: 6px; letter-spacing: 0.04em; }
 
 /* ── バッジ ── */
-.slots { display: inline-block; background: rgba(184,151,106,0.12); border: 1px solid rgba(184,151,106,0.45); color: #b8976a; padding: 7px 22px; border-radius: 50px; font-size: 0.8rem; margin-bottom: 20px; animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(184,151,106,0.25); } 50% { opacity: 0.85; box-shadow: 0 0 0 6px rgba(184,151,106,0); } }
+.slots { display: block; width: fit-content; margin: 0 auto 20px; background: rgba(83,98,76,.1); border: 1px solid var(--line); color: var(--olive); padding: 7px 22px; border-radius: 999px; font-size: 0.82rem; }
 
 /* ── セクション ── */
-.sec { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 24px; }
-.sec-screen { min-height: 100vh; }
-.bg-darkest { background: #050a0a; }
-.bg-dark    { background: #090f0f; }
-.bg-mid     { background: #0d1a1a; }
-.bg-warm    { background: #0a1510; }
-.bg-story   { background: #0d2020; }
-.bg-law     { background: #08100e; }
+.sec { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 96px 24px; }
+.sec-screen { min-height: 86vh; }
+.bg-darkest { background: var(--ivory); }
+.bg-dark    { background: var(--paper); }
+.bg-mid     { background: var(--sage); }
+.bg-warm    { background: var(--paper); }
+.bg-story   { background: var(--ivory); }
+.bg-law     { background: var(--sage); }
 
 /* ── タイポグラフィ ── */
-.t-label { font-size: 0.7rem; letter-spacing: 0.24em; color: #b8976a; margin-bottom: 24px; }
-.t-impact { font-size: clamp(1.7rem, 6vw, 3.5rem); line-height: 1.7; font-weight: 600; color: #f0e8d8; max-width: 680px; }
-.t-mid { font-size: clamp(1.1rem, 3.8vw, 1.7rem); line-height: 1.9; font-weight: 600; color: #f0e8d8; max-width: 600px; }
-.t-body { font-size: clamp(0.9rem, 2.4vw, 1.02rem); line-height: 2.4; color: #c8b89a; max-width: 520px; }
-.t-gold   { color: #b8976a; }
-.t-bright { color: #e8c080; }
-.divider { width: 36px; height: 1px; background: linear-gradient(to right, transparent, #b8976a, transparent); margin: 44px auto; }
-.quote { border-left: 2px solid #b8976a; padding: 20px 26px; text-align: left; max-width: 520px; margin: 0 auto; }
+.t-label { font-family: Georgia, serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--clay); margin-bottom: 22px; font-weight: 700; }
+.t-impact { font-family: var(--serif); font-size: clamp(1.55rem, 5.4vw, 2.7rem); line-height: 1.75; font-weight: 500; color: var(--ink); max-width: 680px; }
+.t-mid { font-family: var(--serif); font-size: clamp(1.15rem, 3.6vw, 1.7rem); line-height: 1.9; font-weight: 500; color: var(--ink); max-width: 600px; }
+.t-body { font-size: clamp(0.95rem, 2.4vw, 1.02rem); line-height: 2.15; color: #514b41; max-width: 520px; }
+.t-gold   { color: var(--olive); }
+.t-bright { color: var(--clay); }
+.divider { width: 36px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 36px auto; }
+.quote { border-left: 2px solid var(--gold); padding: 18px 22px; text-align: left; max-width: 520px; margin: 0 auto; background: rgba(255,255,255,.55); border-radius: 0 16px 16px 0; }
+.quote p { color: var(--ink) !important; }
 
-/* ── 対極テーブル ── */
-.polarity-grid { display: flex; flex-direction: column; gap: 18px; margin: 0 auto; max-width: 320px; }
-.polarity-row { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: clamp(1rem, 3vw, 1.2rem); color: #c8b89a; letter-spacing: 0.04em; }
-.polarity-sep { color: #b8976a; font-size: 0.85rem; }
+/* ── プロフィール ── */
+.profile-card { width: 100%; max-width: 620px; margin: 36px auto 0; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px 24px; text-align: left; box-shadow: 0 14px 34px rgba(83,98,76,.08); }
+.profile-card-top { display: grid; grid-template-columns: 140px 1fr; gap: 20px; align-items: center; margin-bottom: 22px; }
+.profile-card img { width: 140px; height: 140px; object-fit: cover; border-radius: 24px; display: block; background: #ece8e1; }
+.profile-name-en { font-family: Georgia, serif; font-size: 1.15rem; letter-spacing: .08em; color: var(--ink); }
+.profile-name-ja { font-family: var(--serif); font-size: 1rem; color: var(--clay); margin-top: 2px; }
+.profile-role { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
+.creds-title { font-size: 0.78rem; letter-spacing: .16em; color: var(--clay); font-weight: 700; margin-bottom: 10px; }
+.creds-list { list-style: none; }
+.creds-list li { position: relative; padding-left: 14px; font-size: 0.9rem; line-height: 1.85; color: #514b41; }
+.creds-list li::before { content: '·'; position: absolute; left: 0; color: var(--clay); }
 
 /* ── スクロールアニメーション ── */
 .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1); }
@@ -120,46 +134,48 @@ header a { color: #b8976a; text-decoration: none; font-size: 1.1rem; letter-spac
 .voice-block { width: 100%; max-width: 620px; margin: 0 auto 40px; }
 .voice-video {
   position: relative; width: 100%; aspect-ratio: 16 / 9;
-  border-radius: 10px; overflow: hidden;
-  background: #050a0a; box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+  border-radius: 18px; overflow: hidden;
+  background: var(--sage); box-shadow: 0 10px 28px rgba(45,42,36,.08);
 }
 .voice-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .voice-video-poster {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  padding: 0; border: 0; background: #050a0a; cursor: pointer; display: block;
+  padding: 0; border: 0; background: var(--sage); cursor: pointer; display: block;
 }
 .voice-video-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .voice-video-play {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(to top, rgba(5,10,10,0.5), rgba(5,10,10,0.08) 42%, rgba(5,10,10,0.22));
+  background: linear-gradient(to top, rgba(34,43,33,.42), rgba(34,43,33,.08) 42%, rgba(34,43,33,.16));
 }
 .voice-video-poster:hover .voice-video-play,
-.voice-video-poster:focus-visible .voice-video-play { background: rgba(5,10,10,0.35); }
-.voice-video-poster:focus-visible { outline: 2px solid #e8c080; outline-offset: 3px; }
+.voice-video-poster:focus-visible .voice-video-play { background: rgba(34,43,33,.28); }
+.voice-video-poster:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .voice-video-play span {
   width: 72px; height: 72px; border-radius: 50%;
-  background: linear-gradient(135deg, #c9a870, #e8c080);
-  box-shadow: 0 8px 28px rgba(184,151,106,0.5);
+  background: linear-gradient(180deg, #d6ad6d, #b9854e);
+  box-shadow: 0 8px 28px rgba(35,30,20,.28);
   display: flex; align-items: center; justify-content: center;
 }
 .voice-video-play span::before {
   content: ''; display: block; margin-left: 4px;
   border-style: solid; border-width: 11px 0 11px 18px;
-  border-color: transparent transparent transparent #1a2e2e;
+  border-color: transparent transparent transparent #fff;
 }
 .voice-video-caption {
-  margin-top: 14px; font-size: 0.78rem; letter-spacing: 0.12em; color: #b8976a;
+  margin-top: 12px; font-size: 0.86rem; letter-spacing: 0.06em; color: var(--olive);
 }
+.voice-grid img { border-radius: 16px !important; box-shadow: 0 10px 28px rgba(45,42,36,.08) !important; }
 
 /* ── フッター ── */
-footer { background: #030808; padding: 28px 24px; text-align: center; }
-footer p { color: #555; font-size: 0.76rem; }
-footer a { color: #555; }
+footer { background: var(--ivory); border-top: 1px solid var(--line); padding: 28px 24px 36px; text-align: center; }
+footer p { color: var(--muted); font-size: 0.78rem; }
+footer a { color: var(--olive); }
 
 @media (max-width: 480px) {
-  .t-impact { font-size: clamp(1.4rem, 6vw, 2rem); }
-  .t-mid    { font-size: clamp(1rem, 4vw, 1.3rem); }
-  .sec { padding: 88px 20px; }
+  .t-impact { font-size: clamp(1.35rem, 6vw, 1.9rem); }
+  .t-mid    { font-size: clamp(1.05rem, 4.4vw, 1.35rem); }
+  .sec { padding: 72px 20px; }
+  .profile-card-top { grid-template-columns: 1fr; justify-items: start; }
 }
 </style>
 </head>
@@ -173,16 +189,16 @@ footer a { color: #555; }
   <img src="images/hero-fv.JPG" alt="" aria-hidden="true" class="hero-video" style="object-fit:cover;object-position:center top;">
   <div class="hero-overlay"></div>
 
-  <p style="font-size:0.7rem;letter-spacing:0.24em;color:#c87070;margin-bottom:36px;" class="fade-in">WARNING</p>
+  <p class="hero-kicker fade-in">WARNING</p>
 
   <h1 class="hero-title">
     <span class="line">1年後も。</span>
     <span class="line">3年後も。</span>
     <span class="line">10年後も。</span>
-    <span class="line" style="font-size:0.55em;color:#c8b89a;font-weight:400;letter-spacing:0.02em;margin-top:8px;">やりたいことができない<br>不自由な人生で生きるのか。</span>
+    <span class="line" style="font-size:0.55em;color:rgba(255,255,255,.9);font-weight:400;letter-spacing:0.02em;margin-top:8px;">やりたいことができない<br>不自由な人生で生きるのか。</span>
   </h1>
 
-  <p style="color:#c8b89a;font-size:clamp(0.9rem,2.5vw,1.05rem);line-height:2.0;margin-bottom:52px;max-width:440px;" class="fade-up">
+  <p class="hero-lead fade-up">
     何もしなければ、<br>
     今と同じ恐怖の中で生きていく。
   </p>
@@ -191,7 +207,7 @@ footer a { color: #555; }
     <button class="cta-btn" onclick="handleCTA()">
       小松大将による無料個別相談はこちら
     </button>
-    <p style="color:#c8b89a;font-size:0.76rem;margin-top:14px;letter-spacing:0.05em;">本気の方のみ、ご参加ください</p>
+    <p class="hero-note">本気の方のみ、ご参加ください</p>
   </div>
 </div>
 
@@ -283,15 +299,15 @@ footer a { color: #555; }
     </div>
     <p class="voice-video-caption">パニック改善自分の生き方も変化</p>
   </div>
-  <div class="fade-up delay-3" style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:620px;width:100%;">
-    <img src="images/voice-dm5.jpg" alt="お客様の声" loading="lazy" style="width:100%;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,0.4);">
-    <img src="images/voice-dm6.jpg" alt="お客様の声" loading="lazy" style="width:100%;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,0.4);">
-    <img src="images/voice-dm7.jpg" alt="お客様の声" loading="lazy" style="width:100%;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,0.4);">
-    <img src="images/voice-dm8.jpg" alt="お客様の声" loading="lazy" style="width:100%;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,0.4);">
-    <img src="images/voice-dm1.jpg" alt="お客様の声" loading="lazy" style="width:100%;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,0.4);">
-    <img src="images/voice-dm2.jpg" alt="お客様の声" loading="lazy" style="width:100%;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,0.4);">
-    <img src="images/voice-dm3.jpg" alt="お客様の声" loading="lazy" style="width:100%;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,0.4);">
-    <img src="images/voice-dm4.jpg" alt="お客様の声" loading="lazy" style="width:100%;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,0.4);">
+  <div class="voice-grid fade-up delay-3" style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:620px;width:100%;">
+    <img src="images/voice-dm5.jpg" alt="お客様の声" loading="lazy" style="width:100%;">
+    <img src="images/voice-dm6.jpg" alt="お客様の声" loading="lazy" style="width:100%;">
+    <img src="images/voice-dm7.jpg" alt="お客様の声" loading="lazy" style="width:100%;">
+    <img src="images/voice-dm8.jpg" alt="お客様の声" loading="lazy" style="width:100%;">
+    <img src="images/voice-dm1.jpg" alt="お客様の声" loading="lazy" style="width:100%;">
+    <img src="images/voice-dm2.jpg" alt="お客様の声" loading="lazy" style="width:100%;">
+    <img src="images/voice-dm3.jpg" alt="お客様の声" loading="lazy" style="width:100%;">
+    <img src="images/voice-dm4.jpg" alt="お客様の声" loading="lazy" style="width:100%;">
   </div>
 </div>
 
@@ -344,7 +360,7 @@ footer a { color: #555; }
     でも、あなたは<br>本当は知っている。
   </p>
   <div class="divider fade-up delay-2"></div>
-  <p class="t-body fade-up delay-3" style="color:#d4c8b4;">
+  <p class="t-body fade-up delay-3">
     パニックのない、昔の自分に戻りたい。<br>
     薬に頼らずに生きていきたい。<br>
     好きなところに、自由に行きたい。<br><br>
@@ -387,17 +403,17 @@ footer a { color: #555; }
     想像してみてください。
   </p>
   <div class="divider fade-up delay-2"></div>
-  <p class="t-body fade-up delay-3" style="color:#d4c8b4;margin-bottom:28px;">
+  <p class="t-body fade-up delay-3" style="margin-bottom:28px;">
     電車も、飛行機も、歯医者も——<br>
     行きたい場所に、ただ行ける。<br>
     やりたいことを、好きなようにできる。
   </p>
-  <p class="t-body fade-up delay-3" style="color:#d4c8b4;margin-bottom:28px;">
+  <p class="t-body fade-up delay-3" style="margin-bottom:28px;">
     感情にも、人にも振り回されない。<br>
     自分の気持ちに正直に、<br>
     ただ今日を生きられる毎日がある。
   </p>
-  <p class="t-body fade-up delay-3" style="color:#e8c080;font-weight:600;font-size:clamp(0.95rem,2.5vw,1.08rem);">
+  <p class="t-body fade-up delay-3" style="color:var(--olive);font-weight:600;font-size:clamp(0.95rem,2.5vw,1.08rem);">
     人生が、過去最高に充実している。<br>
     最高に自由で、幸せな自分がいる。
   </p>
@@ -426,7 +442,7 @@ footer a { color: #555; }
 
 <!-- ═══ 以前に試したことがある方へ ═══ -->
 <div class="sec bg-dark" id="sec-08b" style="padding:110px 24px;">
-  <p class="t-label fade-up" style="color:#c87070;">FOR THOSE WHO TRIED BEFORE</p>
+  <p class="t-label fade-up">FOR THOSE WHO TRIED BEFORE</p>
   <p class="t-mid fade-up delay-1" style="margin-bottom:0;font-size:clamp(1rem,3.5vw,1.5rem);">
     「潜在意識の書き換えや<br>脳科学を試したけど、<br>変わらなかった。」
   </p>
@@ -448,7 +464,7 @@ footer a { color: #555; }
   <p class="t-body fade-up delay-3" style="max-width:540px;">
     実際に成果を出してきたコーチが<br>
     あなたの潜在意識に直接アクセスし、<br>
-    書き換えを<span style="color:#f0e8d8;font-weight:600;">ガイドする</span>から変わる。<br><br>
+    書き換えを<span style="color:var(--ink);font-weight:600;">ガイドする</span>から変わる。<br><br>
     あなたは目を閉じて、<br>
     ガイドの声に従ってイメージするだけ。<br>
     頑張る必要はない。<span class="t-bright">委ねるだけ</span>でいい。
@@ -466,7 +482,7 @@ footer a { color: #555; }
   </p>
   <div class="divider fade-up delay-2"></div>
   <p class="t-body fade-up delay-3" style="margin-bottom:36px;">
-    だから<span style="color:#f0e8d8;font-weight:600;">小松大将</span>は、<br>
+    だから<span style="color:var(--ink);font-weight:600;">小松大将</span>は、<br>
     あなたのパニック障害を<br>
     100% 手放すガイドができる。<br><br>
     自分がそれを生きて証明してきたから。
@@ -503,7 +519,7 @@ footer a { color: #555; }
         そうしたら、現実が変わり始めた。
       </p>
       <div class="quote fade-up delay-3">
-        <p style="color:#f0e8d8;font-size:0.95rem;line-height:2.1;">
+        <p style="font-size:0.95rem;line-height:2.1;">
           パニック障害は、あなたの弱さではない。<br>
           脳のプログラムが誤作動しているだけ。<br>
           原因側に立てば、根っこから手放せる。
@@ -512,6 +528,26 @@ footer a { color: #555; }
     </div>
     <div style="text-align:right;margin-top:36px;" class="fade-up delay-3">
       <p class="t-gold" style="font-size:0.88rem;letter-spacing:0.1em;">Na'au Noa 代表　小松 大将</p>
+    </div>
+    <div class="profile-card fade-up delay-3">
+      <div class="profile-card-top">
+        <img src="profile-promo.jpg" alt="小松 大将" width="480" height="480" loading="lazy">
+        <div>
+          <p class="profile-name-en">Daisuke Komatsu</p>
+          <p class="profile-name-ja">小松 大将</p>
+          <p class="profile-role">Na'au Noa 代表</p>
+        </div>
+      </div>
+      <p class="creds-title">経歴・資格</p>
+      <ul class="creds-list">
+        <li>米国統合心理学協会（AIP）認定 NLPプラクティショナー</li>
+        <li>患者数５万人米国最大級精神クリニック長Dr.Patrickより潜在意識技法修了</li>
+        <li>米国保険治療認可のあるエネルギー療法 Huna Level2習得</li>
+        <li>適応障害、自律神経失調症、10年間パニック障害を経験・克服</li>
+        <li>中学校・高等学校教諭一種免許状（理科）/ 公立中学校教員勤務経験8年</li>
+        <li>都内23区行政事業責任者・教育・心理・キャリア相談カウンセラーとして担当</li>
+        <li>整体師・加圧トレーナー・腸内環境アドバイザー・ダイエット栄養指導アドバイザー資格保持</li>
+      </ul>
     </div>
   </div>
 </div>
@@ -554,7 +590,7 @@ footer a { color: #555; }
     <button class="cta-btn" onclick="handleCTA()">
       小松大将による無料個別相談はこちら
     </button>
-    <a href="booking.html" onclick="handleCTA()" style="display:block;color:#c8b89a;font-size:0.76rem;margin-top:14px;letter-spacing:0.04em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;">完全オンライン（Zoom）｜ 全国対応 ｜ 完全無料</a>
+    <a href="booking.html" onclick="handleCTA()" style="display:block;color:var(--muted);font-size:0.82rem;margin-top:14px;letter-spacing:0.04em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;">完全オンライン（Zoom）｜ 全国対応 ｜ 完全無料</a>
   </div>
 </div>
 
